@@ -1,0 +1,138 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return (
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500)) &&
+        data.referralCode is string &&
+        data.referralCode.size() >= 1 &&
+        data.referralCode.size() <= 32 &&
+        data.referralCode.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.vipLevel is int &&
+        data.vipLevel >= 0 &&
+        data.vipLevel <= 4 &&
+        data.rechargeBalance is number &&
+        data.rechargeBalance >= 0 &&
+        data.rechargeBalance <= 10000000 &&
+        data.productIncome is number &&
+        data.productIncome >= 0 &&
+        data.productIncome <= 10000000 &&
+        data.spinEarnings is number &&
+        data.spinEarnings >= 0 &&
+        data.spinEarnings <= 10000000 &&
+        data.teamIncome is number &&
+        data.teamIncome >= 0 &&
+        data.teamIncome <= 10000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp
+      );
+    }
+
+    match /users/{userId} {
+      // Strictly owner-only read (PII isolated; no blanket reads or list scraping)
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if (
+        isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        incoming().keys().hasAll([
+          'ownerId',
+          'displayName',
+          'email',
+          'referralCode',
+          'vipLevel',
+          'rechargeBalance',
+          'productIncome',
+          'spinEarnings',
+          'teamIncome',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId',
+          'displayName',
+          'email',
+          'photoURL',
+          'referralCode',
+          'vipLevel',
+          'rechargeBalance',
+          'productIncome',
+          'spinEarnings',
+          'teamIncome',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming()) &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time
+      );
+
+      allow update: if (
+        isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'photoURL',
+            'vipLevel',
+            'rechargeBalance',
+            'productIncome',
+            'spinEarnings',
+            'teamIncome',
+            'updatedAt'
+          ])
+        )
+      );
+
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EarnVault",
+  "description": "Purple Premium earning plans, daily tasks, team referral network, spin & win rewards, recharge, withdrawal, VIP upgrades, and wallet management app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

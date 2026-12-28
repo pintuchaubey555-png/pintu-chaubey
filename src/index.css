@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3ebff;
+    color: #1f0a42;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature Purple Premium Theme surfaces */
+.purple-hero-bg {
+  background: radial-gradient(120% 90% at 20% 0%, #8e3bff 0%, #5b0fe3 45%, #370394 100%);
+}
+
+.purple-card-glossy {
+  background: linear-gradient(145deg, #7f29ff 0%, #5309da 52%, #310283 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 8px 20px -6px rgba(62, 6, 158, 0.48);
+}
+
+.purple-header-bar {
+  background: linear-gradient(180deg, #5d0ee5 0%, #4b07c7 65%, #3f04ae 100%);
+  box-shadow: 0 6px 18px -6px rgba(56, 3, 148, 0.45);
+}
+
+.purple-btn-glossy {
+  background: linear-gradient(180deg, #8b3dff 0%, #6414ec 55%, #4a06c2 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    0 6px 16px -4px rgba(79, 8, 198, 0.55);
+}
+.purple-btn-glossy:hover {
+  filter: brightness(1.06);
+}
+.purple-btn-glossy:active {
+  transform: scale(0.985);
+}
+
+.gold-btn-glossy {
+  background: linear-gradient(180deg, #fff078 0%, #ffd21e 48%, #f29d00 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    0 6px 16px -4px rgba(217, 119, 6, 0.55);
+}
+.gold-btn-glossy:hover {
+  filter: brightness(1.04);
+}
+.gold-btn-glossy:active {
+  transform: scale(0.985);
+}
+
+.vip-banner-bg {
+  background:
+    radial-gradient(60% 100% at 15% 50%, rgba(255, 190, 11, 0.42) 0%, transparent 70%),
+    radial-gradient(50% 80% at 88% 30%, rgba(196, 113, 255, 0.55) 0%, transparent 65%),
+    linear-gradient(110deg, #5c0de6 0%, #7d19f2 45%, #4705b8 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 8px 22px -6px rgba(68, 6, 173, 0.5);
+}
+
+.invite-banner-bg {
+  background:
+    radial-gradient(55% 110% at 10% 50%, rgba(186, 85, 255, 0.55) 0%, transparent 65%),
+    linear-gradient(115deg, #6512eb 0%, #4b07c7 60%, #2f0380 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 8px 20px -6px rgba(55, 4, 145, 0.5);
+}
+
+.soft-white-card {
+  background: linear-gradient(180deg, #ffffff 0%, #faf6ff 100%);
+  border: 1.5px solid #e3d1ff;
+  box-shadow: 0 4px 14px -4px rgba(86, 20, 198, 0.12);
+}
+
+.lavender-info-card {
+  background: linear-gradient(180deg, #eadfff 0%, #e1d0ff 100%);
+  border: 1.5px solid #c9adff;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #fff59e 0%, #ffd52b 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee bulb twinkle for Spin Wheel */
+@keyframes bulbPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.35);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.76);
+    filter: brightness(0.9);
+  }
+}
+
+.wheel-bulb-even {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulbPulse 1s ease-in-out infinite;
+}
+.wheel-bulb-odd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulbPulse 1s ease-in-out 0.5s infinite;
+}
+.wheel-bulb-chase {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulbPulse 0.42s linear infinite;
+}
+
+/* Rotating golden sunburst behind Spin Wheel & Win Modal */
+@keyframes sunburstSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-sunburst {
+  animation: sunburstSpin 20s linear infinite;
+}
+.animate-sunburst-fast {
+  animation: sunburstSpin 5s linear infinite;
+}
+
+/* Pulsing halo around the wheel rim */
+@keyframes haloPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+.animate-halo-pulse {
+  animation: haloPulse 2.4s ease-in-out infinite;
+}
+
+/* Top pointer bounce during spin */
+@keyframes pointerKick {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-16deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+.animate-pointer-kick {
+  transform-origin: 50% 24%;
+  animation: pointerKick 0.22s ease-in-out infinite;
+}
+
+/* Center SPIN hub glow */
+@keyframes hubGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 225, 53, 0.65));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 238, 130, 1));
+  }
+}
+.animate-hub-glow {
+  animation: hubGlow 1.9s ease-in-out infinite;
+}
+
+/* Glossy diagonal light sweep for CTA buttons */
+@keyframes btnShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.62) 50%,
+    transparent 100%
+  );
+  animation: btnShimmer 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Twinkling 4-point sparkles */
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(25deg);
+  }
+}
+.animate-sparkle {
+  animation: sparkleTwinkle 2.1s ease-in-out infinite;
+}
+
+/* Confetti celebration fall */
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340px) rotate(540deg) scale(0.75);
+  }
+}
+.animate-confetti {
+  animation: confettiFall 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+/* Prize amount pop */
+@keyframes prizePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-prize-pop {
+  animation: prizePop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2-second long-press progress bar */
+@keyframes holdProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Subtle floating coins on Spin & Win */
+@keyframes floatCoin {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+.animate-float-coin {
+  animation: floatCoin 3s ease-in-out infinite;
+}
+
+/* Toast entrance */
+@keyframes slideUpToast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+.animate-toast-in {
+  animation: slideUpToast 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal/Sheet entrance */
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-sheet-up {
+  animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-bulb-even,
+  .wheel-bulb-odd,
+  .wheel-bulb-chase,
+  .animate-sunburst,
+  .animate-sunburst-fast,
+  .animate-halo-pulse,
+  .animate-pointer-kick,
+  .animate-hub-glow,
+  .btn-shimmer::after,
+  .animate-sparkle,
+  .animate-confetti,
+  .animate-prize-pop,
+  .animate-float-coin,
+  .animate-toast-in,
+  .animate-sheet-up {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

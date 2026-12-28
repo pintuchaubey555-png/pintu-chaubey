@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and wallet summary strictly owned by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the document owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "User display name or nickname."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified Gmail / Google account email."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "referralCode": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "User referral code."
+        },
+        "vipLevel": {
+          "type": "number",
+          "description": "Current VIP tier level (0-4)."
+        },
+        "rechargeBalance": {
+          "type": "number",
+          "description": "Current recharge wallet balance in INR."
+        },
+        "productIncome": {
+          "type": "number",
+          "description": "Accumulated product plan income in INR."
+        },
+        "spinEarnings": {
+          "type": "number",
+          "description": "Total earnings from Spin & Win wheel in INR."
+        },
+        "teamIncome": {
+          "type": "number",
+          "description": "Total commission earned from referral team in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "email",
+        "referralCode",
+        "vipLevel",
+        "rechargeBalance",
+        "productIncome",
+        "spinEarnings",
+        "teamIncome",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and wallet summary accessible strictly to the owning user."
+    }
+  }
+}
